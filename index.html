@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173b32" />
+    <meta name="description" content="Panel local para gestionar propietarios, mascotas y visitas de PetClinic." />
+    <title>PetClinic · Panel de gestión</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" data-view="home" aria-label="PetClinic, inicio">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 34.2c-1.1 0-2.1-.4-3-1.2l-8.3-7.5a9 9 0 0 1 12.7-12.8l.6.6.6-.6a9 9 0 1 1 12.7 12.8L27 33c-.9.8-1.9 1.2-3 1.2h-4Z"/><circle cx="9.2" cy="11.3" r="3.2"/><circle cx="17.8" cy="6.8" r="3.2"/><circle cx="27" cy="7.2" r="3.2"/><circle cx="34.1" cy="13" r="3.2"/></svg></span>
+          <span class="brand-copy"><strong>petclinic</strong><small>gestión veterinaria</small></span>
+        </a>
+
+        <div class="nav-label">ESPACIO DE TRABAJO</div>
+        <nav class="main-nav">
+          <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span>Resumen</span></button>
+          <button class="nav-item" data-view="owners"><span class="nav-icon">♧</span><span>Propietarios</span><span class="nav-count" id="owner-nav-count">—</span></button>
+          <button class="nav-item" data-view="visits"><span class="nav-icon">◷</span><span>Visitas</span></button>
+          <button class="nav-item" data-view="vets"><span class="nav-icon">✳</span><span>Veterinarios</span></button>
+          <button class="nav-item" data-view="catalogs"><span class="nav-icon">▦</span><span>Catálogos</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="api-card">
+            <div class="api-card-top"><span class="status-dot" id="sidebar-status-dot"></span><span id="sidebar-api-label">Conectando API</span></div>
+            <span class="api-card-sub">Spring PetClinic REST</span>
+            <code>localhost:9966</code>
+          </div>
+          <div class="sidebar-user"><span class="avatar avatar-small">PC</span><span><strong>Clínica local</strong><small>Entorno de desarrollo</small></span><span class="user-more">···</span></div>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>PetClinic</span><span class="crumb-separator">/</span><strong id="breadcrumb-current">Resumen</strong></div>
+          <div class="topbar-actions">
+            <div class="connection-pill" id="connection-pill"><span class="status-dot"></span><span id="connection-label">Conectando</span></div>
+            <button class="icon-button" id="refresh-button" aria-label="Actualizar información" title="Actualizar información"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg></button>
+            <div class="topbar-avatar" title="Clínica local">PC</div>
+          </div>
+        </header>
+        <main id="app-content" class="content" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
